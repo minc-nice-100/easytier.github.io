@@ -129,6 +129,25 @@ Some regional ISPs may adopt policies to block P2P connections, even if the NAT 
 IPv6 with NAT66 enabled behaves the same as IPv4 NAT44 and also falls into the above types.
 :::
 
+## Router Port Mapping (UPnP / NAT-PMP)
+
+When a node sits behind NAT without a public IP, EasyTier can automatically create a port mapping on the router for its UDP hole-punching listener if the router supports **UPnP** or **NAT-PMP** (Internet Gateway Device protocol). This lets remote peers reach the node directly through the router's external port, significantly improving P2P success.
+
+Default behavior:
+
+- **Automatic**: official builds enable this capability by default (the `upnp` compile feature). On startup the node discovers the router gateway (UPnP/IGD first, falling back to NAT-PMP).
+- **UDP listeners only**: mappings are created only for UDP listeners bound to `0.0.0.0`, private, or link-local addresses; loopback and public/broadcast addresses are never mapped.
+- **Automatic renewal**: the mapping uses a 300-second lease and is renewed every 240 seconds; it is released when the connection ends or the node exits.
+- **Failure does not block connectivity**: if the router does not support UPnP/NAT-PMP (or it is disabled), EasyTier logs a warning and falls back to STUN-based port prediction for hole punching.
+
+Disable it with:
+
+```sh
+easytier-core -d --disable-upnp ...
+```
+
+Environment variable: `ET_DISABLE_UPNP=true`. The router must have UPnP enabled in its management page for this to take effect.
+
 ## Specify Public IP and Port
 
 In some cases, a node has a public IP and port, but EasyTier cannot correctly identify them (e.g., NAT host). You can use the `--mapped-listeners` option to configure the public IP and port. For example:

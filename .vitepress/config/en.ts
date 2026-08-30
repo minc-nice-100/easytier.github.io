@@ -28,6 +28,8 @@ export const en = defineConfig({
           { text: 'Subnet Proxy (Point-to-Network)', link: '/en/guide/network/point-to-networking' },
           { text: 'Bandwidth and Latency Optimization (KCP Proxy)', link: '/en/guide/network/kcp-proxy' },
           { text: 'Advanced Features', collapsed: true, items: [
+            { text: 'Secure Mode', link: '/en/guide/network/secure-mode' },
+            { text: 'Post-Quantum Encryption', link: '/en/guide/network/post-quantum' },
             { text: 'Network-to-Network', link: '/en/guide/network/network-to-network' },
             { text: 'No TUN Mode (No Root Required)', link: '/en/guide/network/no-root' },
             { text: 'SOCKS5', link: '/en/guide/network/socks5' },

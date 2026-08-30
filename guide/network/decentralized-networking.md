@@ -49,6 +49,25 @@ nodeA <-----> nodeB
    | `-l tcp:11010 -l udp:11011` | 将 TCP 端口改为 11010，UDP 端口改为 11011，仅监听这两个端口。支持的协议有 `tcp`、`udp`、`ws`、`wss`、`wg`、`quic`、`faketcp` |
    | `--no-listener`             | 禁止监听端口，会影响非打洞连接的建立。                                                                                       |
 
+### 传输协议说明
+
+| 协议       | 底层传输 | 线缆外观                                     | 适用场景                                             |
+| ---------- | -------- | -------------------------------------------- | ---------------------------------------------------- |
+| `tcp`      | 标准 TCP | 标准 TCP 数据包 + EasyTier 二进制帧 + Noise 握手（非 TLS） | 默认协议，绝大多数网络可直连                     |
+| `udp`      | 标准 UDP | EasyTier UDP 帧（自带多路复用与保活）        | 打洞/直连常用，延迟低                                 |
+| `ws`       | TCP + WebSocket | HTTP `Upgrade: websocket`              | 穿透对流量做深度检测、仅放行 HTTP 的防火墙/代理       |
+| `wss`      | TCP + TLS + WebSocket | 标准 TLS 握手（自签名证书）+ WebSocket 升级 | 需要"看起来像 TLS"以绕过基于 DPI 的封锁               |
+| `wg`       | UDP + WireGuard | WireGuard 协议                              | 与 WireGuard 客户端互通（VPN Portal）                 |
+| `quic`     | UDP + QUIC | QUIC（TLS 1.3）                            | 高丢包网络下替代 UDP                                  |
+| `faketcp`  | 原始套接字模拟 TCP | 模拟 TCP 数据包                            | 完全封锁 UDP 的网络（需 root/管理员权限）             |
+
+要点：
+
+- `tcp`/`udp` 监听器发出的是**标准 TCP/UDP 数据包**（由操作系统协议栈生成），只是应用层使用 EasyTier 自己的二进制帧格式（4 字节长度 + 协议头 + Noise 加密数据），因此不会被"只放行标准 TCP/UDP"的防火墙丢弃。
+- 如果你的网络运营商或防火墙对应用层做深度包检测（DPI），且仅放行常见协议（HTTP/TLS），可以改用 `wss://`（或 `ws://`）作为监听/连接协议，让流量以标准 TLS/HTTP 外观传输。
+- 监听端口支持 `tls`、`http` 等扩展协议时，可通过 `-l <protocol>://<ip>:<port>` 指定；具体以 `easytier-core --help` 中 `--listeners` 的说明为准。
+
+
 2. 在节点 B 上运行以下命令：
 
    ```sh

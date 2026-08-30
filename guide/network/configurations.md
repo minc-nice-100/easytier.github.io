@@ -48,6 +48,7 @@ outline: deep
 |                          | 默认是 `0`，首先尝试 `15888`                                                                                       |
 |                          | [env: ET_RPC_PORTAL=]                                                                                              |
 | `--rpc-portal-whitelist` | RPC门户白名单，仅允许这些地址访问RPC门户，例如：`127.0.0.1/32,127.0.0.0/8,::1/128` [env: ET_RPC_PORTAL_WHITELIST=] |
+| `--http-rpc-portal`      | 可选的纯 HTTP JSON-RPC 控制门户地址，例如 `127.0.0.1:15887`。通过 `HTTP POST /rpc` 暴露与管理隧道传输相同的管理 RPC，便于脚本和外部工具控制守护进程。默认关闭 [env: ET_HTTP_RPC_PORTAL=] |
 
 ## 监听器设置
 
@@ -70,7 +71,8 @@ outline: deep
 | `--vpn-portal`                       | 定义VPN门户的URL，允许其他VPN客户端连接。例如：`wg://0.0.0.0:11010/10.14.14.0/24` [env: ET_VPN_PORTAL=]                                                                                                |
 | `--default-protocol`                 | 连接到对等节点时使用的默认协议 [env: ET_DEFAULT_PROTOCOL=]                                                                                                                                             |
 | `-u, --disable-encryption`           | 禁用对等节点通信的加密，默认为false，必须与对等节点相同 [env: ET_DISABLE_ENCRYPTION=]                                                                                                                  |
-| `--encryption-algorithm`             | 要使用的加密算法，支持：''（默认aes-gcm）、'xor'、'chacha20'、'aes-gcm'、'aes-gcm-256'、'openssl-aes128-gcm'、'openssl-aes256-gcm'、'openssl-chacha20' [env: ET_ENCRYPTION_ALGORITHM=]                 |
+| `--encryption-algorithm`             | 要使用的加密算法，支持：''（默认aes-gcm）、'xor'、'chacha20'、'aes-gcm'、'aes-gcm-256'、'openssl-aes128-gcm'、'openssl-aes256-gcm'、'openssl-chacha20' [env: ET_ENCRYPTION_ALGORITHM=] |
+| `--enable-post-quantum`              | 为新的对等连接会话启用混合后量子（ML-KEM-768）密钥封装。默认随构建特性开启；对不支持该能力的对等节点透明兼容。详见 [后量子加密](/guide/network/post-quantum) [env: ET_ENABLE_POST_QUANTUM=] |
 | `--multi-thread`                     | 使用多线程运行时，默认为单线程 [env: ET_MULTI_THREAD=]                                                                                                                                                 |
 | `--multi-thread-count`               | 使用的线程数，默认为2，仅在多线程模式下有效。取值必须大于2 [env: ET_MULTI_THREAD_COUNT=]                                                                                                               |
 | `--disable-ipv6`                     | 不使用IPv6 [env: ET_DISABLE_IPV6=]                                                                                                                                                                     |
